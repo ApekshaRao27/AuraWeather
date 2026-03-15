@@ -1,0 +1,219 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: rgb(117, 166, 249);;
+    color: #333;
+
+}
+
+body {
+  
+   background:linear-gradient(90deg,rgb(129, 209, 255),rgb(160, 160, 160));
+   color:white;
+}
+
+
+h1 {
+    color:#ffffff;
+}
+
+.input-container {
+    margin: 20px 0;
+}
+
+input {
+    padding: 10px;
+    width: 200px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #575ac1;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color:#1d1e67;
+}
+
+#weather-result {
+    margin-top: 20px;
+    font-size: 18px;
+    color:white;
+}
+
+.error {
+    color: red;
+}
+.app{
+    width:30rem;
+    
+    height:20rem;
+    margin:auto;
+    
+}
+nav{
+    background-color:#ffffff;
+    display:flex;
+    flex-direction: row;
+    column-gap: 2em;
+    justify-content: right;
+    margin-right:1em;
+    height:2em;
+    align-items: center;
+    position:sticky;
+    top:0;
+}
+a{
+    text-decoration:none;
+    color:#575ac1;;
+
+}
+
+.heading{
+    display:flex;
+    flex-direction: row;
+    align-items: center;
+    column-gap:0.5em;
+    justify-content: center;
+    max-width: 100%; /* Ensures the heading doesn't exceed its container */
+    overflow: hidden;
+}
+h1{
+    color:white;
+    font-size:3em;
+    font-weight: bold;
+    font-family:Tahoma,serif;
+    margin:0;
+}
+.heading:hover{
+    color: #7492f4; /* Changes color on hover */
+    transform: scale(1.00);; /* Scales up the heading */
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+    max-width:100%;
+}
+
+.story{
+    margin: 1em;
+    color:white;
+}
+.about{
+    background:linear-gradient(90deg,rgb(129, 209, 255),rgb(160, 160, 160));
+    position: relative;
+    opacity: 0;
+    transform: translateX(-100%); /* Starts off-screen on the left */
+    animation: about 1.5s ease-out forwards;
+}
+
+
+
+@keyframes about {
+    0% {
+        opacity: 0;
+        transform: translateX(-100%); /* Start off-screen */
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0); /* End position in view */
+    }
+}
+
+.follow{
+    display:flex;
+    flex-direction: row;
+    align-items:center;
+    column-gap: 0.5em;
+    justify-content: center;
+}
+
+.info{
+font-style:bold;
+font-size: 1em;
+}
+.app{
+    width:30%;
+    height:50%;
+    border: 5px solid white;
+    background:linear-gradient(90deg,rgb(126, 175, 185),rgb(117, 156, 176));
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.7);
+}
+.day{
+    display: flex;
+    flex-direction:row;
+    column-gap: 5em; 
+    justify-content: center;
+}
+
+.weather-slider {
+    display: flex;
+    overflow-x: auto; /* Enables horizontal scrolling */
+    gap: 15px;        /* Adds space between cards */
+    padding: 10px;
+    scrollbar-width: none; /* Hides scrollbar for smooth design (for Firefox) */
+  }
+  
+  .weather-slider::-webkit-scrollbar {
+    display: none;    /* Hides scrollbar (for Chrome/Edge) */
+  }
+  
+  .hour-card {
+    background-color: #2b45b8; /* Light grey background */
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    padding: 10px;
+    text-align: center;
+    min-width: 80px;
+    flex-shrink: 0;  /* Prevent shrinking */
+  }
+  
+  .hour-card img {
+    margin: 5px 0;
+  }
+  
+  .about::-webkit-scrollbar {
+    display: none;    /* Hides scrollbar (for Chrome/Edge) */
+  }
+  .side{
+    text-align: left;
+    margin-left:1.5em;
+   
+  }
+
+  .features {
+    display: flex;
+    justify-content: space-around;
+   
+    margin: 2rem 0;
+}
+
+.feature-card {
+    width: 20%;
+    min-width: 100px;
+    text-align: center;
+    padding: 1rem;
+    margin: 0.5rem;
+}
+.testimonials {
+    text-align: center;
+    margin: 2rem 0;
+    display:flex;
+    flex-direction: row;
+  justify-content: space-between;
+}
+.testimonial{
+  border: 0.1em solid transparent;
+  max-width: 300px;
+  padding:0.2em;
+  box-shadow: 2px 2px 5px rgb(232, 231, 231);
+  background-color: rgb(255, 255, 255);
+  color:rgb(126, 175, 185);
+}
+body::-webkit-scrollbar {
+    display: none;    /* Hides scrollbar (for Chrome/Edge) */
+  }

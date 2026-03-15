@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+   <link rel="stylesheet" href="style.css">
+     
+</head>
+<body class="index">
+   
+    <nav>
+        <a href="./home.html">Home</a>
+        <a href="./index.html">Weather</a>
+        <a href="./about.html">About Us</a>
+    </nav>
+
+    <div class="heading"> 
+        <h1>AuraWeather</h1>
+        <img src="https://cdn-icons-png.freepik.com/256/10961/10961115.png?ga=GA1.1.1278420274.1744179082&semt=ais_hybrid" alt="" height="40px" width="40px">
+    </div>
+    <br>
+   
+    <div class="app">
+  
+    <div class="input-container">
+        <h3>Check the Weather</h3>
+        <img src="https://img.icons8.com/pulsar-gradient/80/sun.png" alt="">
+        <img src="https://img.icons8.com/pulsar-gradient/80/snow.png" alt="">
+       
+        <input type="text" id="location" placeholder="Enter location" />
+        <button onclick="getWeather()">Get Weather</button>
+    </div>
+    <div id="weather-result"></div>
+</div>
+
+    <script>
+        async function getWeather() {
+            const location = document.getElementById('location').value.trim();
+            const apiKey = '079a8994766947c4ab7174521250604'; // Your provided API key
+
+            // Clear previous results
+            document.getElementById('weather-result').innerHTML = '';
+
+            if (!location) {
+                document.getElementById('weather-result').innerHTML = '<p class="error">Please enter a location.</p>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`);
+                if (!response.ok) { 
+                    throw new Error(`HTTP Error: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // Display weather information
+                document.getElementById('weather-result').innerHTML = `
+                    <p><strong>Location:</strong> ${data.location.name}, ${data.location.country}</p>
+                    <p><strong>Temperature:</strong> ${data.current.temp_c}°C</p>
+                     <p><strong>Temperature:</strong> ${data.current.temp_f}°F</p>
+                     <p><strong>Air Quality:</strong> ${data.current.air_quality["us-epa-index"]} - ${Quality(data.current.air_quality["us-epa-index"])}</p>
+                      <p><strong>Wind Speed:</strong> ${data.current.wind_kph}km/h</p>
+                     <p><strong>Condition:</strong> ${data.current.condition.text}</p>
+                `;
+            } catch (error) {
+                console.error(error);
+                document.getElementById('weather-result').innerHTML = `
+                    <p class="error">Unable to fetch weather data. Please check the location or try again later.</p>
+                `;
+            }
+        }
+        let result=''
+      function Quality(quality){
+        if(quality===1){
+            result="very Good"
+        }
+        else if(quality===2){
+            result="Good"
+        }
+        else if(quality===3){
+            result="Moderate"
+        }
+        else if(quality===4){
+            result="Poor"
+        }
+        else{
+            result="Very Poor"
+        }
+        return result
+      }
+    </script>
+</body>
+</html>
